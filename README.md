@@ -19,6 +19,21 @@ and production releases are documented once, in the workspace: `docs/deployment.
    `tools/fl ci sync` (sets the `FEARLAND_CHECKOUT_TOKEN` Actions secret on the new repository).
 4. **Developer**: build, test locally, then try it on staging.
 
+### Agent instructions during onboarding
+
+`AGENTS.md` discovers the common FearLand rules; `CLAUDE.md` imports that local bridge for Claude.
+Both files work without renaming or editing, including when maintaining this template. Discovery checks
+the checkout's ancestors or, for an external worktree, the main checkout through Git's common directory.
+If discovery fails, provide the authorized meta-repository location and revision to the session. If that
+source cannot be validated, report the limitation before making decisions that depend on its rules.
+
+A newly created plugin may be prepared before it appears in `tools/workspace.toml`, when that onboarding
+is authorized. This does not authorize changing the inventory or configuring infrastructure; the owner
+step above remains separate. Registered components must match the inventory's checkout identity.
+Skills and subagents come from the canonical workspace catalogs, without copying them into the plugin.
+Verify loaded instructions in the client; if Antigravity does not discover the bridge, explicitly provide
+`AGENTS.md` to the session. Do not assume Claude imports work in other clients.
+
 ## Build and check
 
 ```bash
