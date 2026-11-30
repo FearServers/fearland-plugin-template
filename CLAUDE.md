@@ -1,3 +1,5 @@
-# CLAUDE
+@AGENTS.md
 
-Work from the FearLand workspace; its `CLAUDE.md` and `AGENTS.md` apply. Agent configuration for the plugin lives in this repository only when the plugin needs more than the workspace rules.
+# Claude neste repositório
+
+O import carrega a ponte local, não as regras comuns. Localiza a raiz FearLand conforme essa ponte. Confirma em `/memory` ou `/context` se o `CLAUDE.md` e o `AGENTS.md` comuns já foram carregados; lê explicitamente os que faltarem, sem repetir os já presentes. Numa worktree, não assumes que `../../CLAUDE.md` aponta para o meta-repositório.
