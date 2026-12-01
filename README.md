@@ -28,6 +28,10 @@ and production releases are documented once, in the workspace: `docs/deployment.
 A build needs `br.fearland:core` and `br.fearland:paper` in the local Maven repository: `tools/fl workspace setup` publishes
 `fearland-api` there.
 
+On Windows use `.\gradlew.bat build`. Keep the repository portable: line endings come from `.gitattributes`, both wrapper scripts
+stay committed (`gradlew` executable), and a test that needs Docker is tagged `docker` and runs in a `dockerTest` task. The policy
+and the snippet are in `docs/windows.md` of the workspace; `tools/fl workspace doctor .` checks this repository.
+
 Before a staging deploy: copy the jar into the matching local server (`fearland-server/ops/local/dev restart <server>`) and
 confirm in the log that the plugin is enabled.
 
