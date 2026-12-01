@@ -1,4 +1,7 @@
-# Linux start script must stay LF (a CRLF checkout breaks it under WSL/Linux)
+# Text is LF in the repository and in every checkout, Windows included: tests edit and hash resource files.
+* text=auto eol=lf
 /gradlew text eol=lf
-# Windows script keeps CRLF
+# Windows scripts keep CRLF in the checkout
 *.bat text eol=crlf
+*.cmd text eol=crlf
+*.jar binary
