@@ -1,0 +1,5 @@
+# Mensagens (MiniMessage) em categorias. Textos comuns (sem permissão, só jogadores, reload) vêm do messages.yml da FearLandAPI.
+# Uma chave vazia não envia nada.
+command:
+  # Placeholder: {player}.
+  hello: "<#10fc46>Olá, <#cbd1d7>{player}<#10fc46>!"
