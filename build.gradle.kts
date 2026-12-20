@@ -26,7 +26,31 @@ dependencies {
     compileOnly("io.papermc.paper:paper-api:${property("paper.api.version")}")
     compileOnly("dev.jorel:commandapi-paper-core:${property("commandapi.version")}")
     compileOnly("org.jetbrains:annotations:26.0.2")
+
+    testImplementation("br.fearland:core:${property("fearland.version")}")
+    testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
+    testImplementation("org.assertj:assertj-core:3.27.3")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.11.4")
 }
+
+tasks.test {
+    useJUnitPlatform()
+}
+
+// Generates a plugin with a new name from this template, builds it and inspects its jar (src/generatorTest, not copied to generated plugins).
+val generatorTest = sourceSets.create("generatorTest")
+configurations["generatorTestImplementation"].extendsFrom(configurations.testImplementation.get())
+configurations["generatorTestRuntimeOnly"].extendsFrom(configurations.testRuntimeOnly.get())
+val verifyGenerated = tasks.register<Test>("verifyGenerated") {
+    group = "verification"
+    description = "Builds a plugin generated from this template with a new name and audits its jar."
+    testClassesDirs = generatorTest.output.classesDirs
+    classpath = generatorTest.runtimeClasspath
+    systemProperty("template.dir", projectDir.absolutePath)
+    useJUnitPlatform()
+    outputs.upToDateWhen { false }
+}
+tasks.named("check") { dependsOn(verifyGenerated) }
 
 tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
