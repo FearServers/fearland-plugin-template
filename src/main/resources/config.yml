@@ -1,0 +1,3 @@
+# Comportamento do plugin. Uma chave em falta usa o valor por defeito.
+# Permissão para usar /example.
+use-permission: "fearland.example.use"

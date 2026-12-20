@@ -10,8 +10,10 @@ and production releases are documented once, in the workspace: `docs/deployment.
    `plugins/` of the FearLand workspace and create `dev` from `main`.
 2. Give it its identity (a Velocity plugin is not covered by this template):
    - `settings.gradle.kts`: `rootProject.name = "fearland-<name>"`;
-   - rename the package `br.fearland.example` and `ExamplePlugin`;
-   - `src/main/resources/plugin.yml`: `name`, `main`, `description` (keep `depend`);
+   - rename: replace `example` by `<name>` and `Example` by `<Name>` in file contents and in file and folder names
+     (package `br.fearland.example`, `ExamplePlugin`, `plugin.yml` `name`/`main`, the `/example` command, the
+     `fearland.example.use` permission), then write the real `description` in `plugin.yml` (keep `depend`;
+     `softdepend` only for plugins that work without the other);
    - `deploy-targets.json`: `id` and `prefix` are the jar base name (`fearland-<name>`); `destinations` are servers that
      exist in `fearland-server/servers/` (or are listed in its `deferred-servers`).
    - `.github/workflows/build.yml`: add the sibling plugins you compile from source under `siblings` (usually none).
@@ -22,11 +24,22 @@ and production releases are documented once, in the workspace: `docs/deployment.
 ## Build and check
 
 ```bash
-./gradlew build          # compile, jar; never deploys
+./gradlew build          # compile, unit tests, jar, jar audit, generated-plugin check; never deploys
 ```
 
-A build needs `br.fearland:core` and `br.fearland:paper` in the local Maven repository: `tools/fl workspace setup` publishes
-`fearland-api` there.
+`build` also runs two checks that keep the template honest:
+
+- `auditJarContents` fails if the jar bundles `br/fearland/core`, `paper`, `runtime` or `libs`, CommandAPI or JUnit classes, or lacks
+  the main class named in `plugin.yml`, `config.yml` or `messages.yml`. `core` and `paper` stay `compileOnly`: the `fearland-api` jar
+  provides them at runtime.
+- `verifyGenerated` (`src/generatorTest`) copies the template to a temporary folder, applies the rename above with the name `zeta`,
+  builds that copy and fails if any `example` is left in a name or content, if `plugin.yml` does not point to a class in the jar,
+  or if the jar bundles the API; a second copy with `core` as `implementation` must fail the build. Run it alone with
+  `./gradlew verifyGenerated` (about 20 s with a warm Gradle cache). It is not copied into generated plugins.
+
+A build needs `br.fearland:core` and `br.fearland:paper` in the local Maven repository, in the `fearland.version` of
+`gradle.properties` (the current `fearland-api`, 1.3.0): `tools/fl workspace setup` publishes `fearland-api` there, or run
+`./gradlew :paper:shadowJar publishToMavenLocal` in `fearland-api`.
 
 On Windows use `.\gradlew.bat build`. Keep the repository portable: line endings come from `.gitattributes`, both wrapper scripts
 stay committed (`gradlew` executable), and a test that needs Docker is tagged `docker` and runs in a `dockerTest` task. The policy

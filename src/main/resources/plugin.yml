@@ -8,3 +8,6 @@ authors:
 depend:
   - FearLandAPI
   - CommandAPI
+# A plugin that works without another one lists it under `softdepend` and gets its service with Services.find; one that
+# cannot work without it lists it under `depend`. Never compile against another plugin: shared contracts live in fearland-api.
+# Commands are registered through CommandAPI in onEnable: do not declare them here.
